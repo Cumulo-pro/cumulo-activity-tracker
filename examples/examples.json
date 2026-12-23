@@ -1,0 +1,266 @@
+[
+  {
+    "id": "starknet-mainnet-governance-poll-l1-consensus-finality-2026-12-23",
+    "date": "2026-12-23T00:00:00Z",
+    "date_precision": "day",
+    "recorded_at": "2026-12-23T08:07:24Z",
+    "incident_type": "governance_proposal",
+    "status": "completed",
+    "chain": "Starknet",
+    "network": "mainnet",
+    "node_type": [
+      "validator"
+    ],
+    "note": "Non-binding governance poll on Starknet about the approach to consensus and finality proposed for Starknet L1. Cumulo voted FOR with its staker address.",
+    "url": "https://governance.starknet.io/#/s:starknet.eth/proposal/0xe894b5f35717a8486f0368d232af711b1dbe266de192e3b246794182217fd3e5",
+    "governance": {
+      "channel": "offchain",
+      "vote_option": "YES",
+      "proposal_type": "text",
+      "voting_end": "2026-12-29T15:35:00Z",
+      "outcome": "open"
+    }
+  },
+  {
+    "id": "xrplevm-mainnet-infrastructure-migration-rpc-2026-11-10",
+    "date": "2026-11-10T00:00:00Z",
+    "date_precision": "day",
+    "recorded_at": "2026-11-10T16:47:05Z",
+    "incident_type": "infrastructure_migration",
+    "status": "completed",
+    "chain": "XRPL EVM",
+    "network": "mainnet",
+    "node_type": [
+      "rpc"
+    ],
+    "chain_id": "xrplevm_1440000-1",
+    "note": "Cumulo migrated its XRPL EVM mainnet public RPC node to a new server, fully synchronized before traffic was switched. Public endpoints did not change. Cumulo's availability probe kept targeting the previous server until it was repointed, so the 7-day RPC availability on the OTL dips for this period while the public endpoint stayed reachable.",
+    "impact": {
+      "signing": "none",
+      "public_services": "none",
+      "measurement_only": true
+    }
+  },
+  {
+    "id": "celestia-mainnet-incident-network-connectivity-2026-11-09",
+    "date": "2026-11-09T07:30:45Z",
+    "date_precision": "minute",
+    "recorded_at": "2026-11-09T16:17:36Z",
+    "incident_type": "incident",
+    "status": "completed",
+    "chain": "Celestia",
+    "network": "mainnet",
+    "node_type": [
+      "validator"
+    ],
+    "note": "The Celestia mainnet validator lost external network connectivity for approximately 9 minutes due to a temporary upstream routing issue. Node services remained operational, and the validator reconnected, caught up and resumed normal signing without manual intervention.",
+    "window": {
+      "start": "2026-11-09T07:30:45Z",
+      "end": "2026-11-09T07:40:00Z"
+    },
+    "impact": {
+      "signing": "outage",
+      "public_services": "none"
+    },
+    "incident": {
+      "origin": "provider",
+      "severity": "minor",
+      "root_cause": "Temporary routing issue, confirmed by the provider"
+    }
+  },
+  {
+    "id": "starknet-mainnet-testnet-juno-v0.17.0-upgrade-2026-11-04",
+    "date": "2026-11-04T00:00:00Z",
+    "date_precision": "day",
+    "recorded_at": "2026-11-04T05:48:32Z",
+    "incident_type": "upgrade",
+    "status": "completed",
+    "chain": "Starknet",
+    "network": "mainnet/testnet",
+    "node_type": [
+      "validator",
+      "rpc"
+    ],
+    "client": "Juno v0.17.0",
+    "note": "Cumulo upgraded its Starknet mainnet and testnet validator nodes to Juno v0.17.0, a breaking release that removes RPC v0.8, runs a database migration on startup, and introduces new pre-confirmed polling logic. The upgrade was applied across all validators after checking compatibility with the new release requirements. All nodes completed the migration and RPC services were verified as fully operational post-upgrade.",
+    "url": "https://github.com/NethermindEth/juno/releases/tag/v0.17.0",
+    "upgrade": {
+      "to": "v0.17.0",
+      "urgency": "routine",
+      "mandatory": false
+    }
+  },
+  {
+    "id": "infrastructure-mainnet-testnet-cve-2026-98432-mitigation-2026-11-03",
+    "date": "2026-11-03T00:00:00Z",
+    "date_precision": "day",
+    "recorded_at": "2026-11-03T14:19:25Z",
+    "incident_type": "security_mitigation",
+    "status": "completed",
+    "chain": "Infrastructure",
+    "network": "mainnet/testnet",
+    "node_type": [
+      "validator",
+      "rpc",
+      "consensus",
+      "bridge",
+      "snapshot"
+    ],
+    "affected": [
+      {
+        "chain": "Celestia",
+        "network": "mainnet"
+      },
+      {
+        "chain": "Cosmos Hub",
+        "network": "mainnet"
+      },
+      {
+        "chain": "Starknet",
+        "network": "mainnet"
+      },
+      {
+        "chain": "Dymension",
+        "network": "mainnet"
+      },
+      {
+        "chain": "Gnoland",
+        "network": "mainnet"
+      },
+      {
+        "chain": "Axone",
+        "network": "mainnet"
+      },
+      {
+        "chain": "Limonata",
+        "network": "testnet"
+      }
+    ],
+    "note": "Cumulo applied mitigations for CVE-2026-98432, a critical use-after-free in the Linux kernel TCP handshake, across its infrastructure. Affected node services were restarted in a controlled sequence to avoid double signing and missed attestations. All nodes were verified as synchronized and signing after the restarts.",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2026-98432",
+    "security": {
+      "advisories": [
+        "CVE-2026-98432"
+      ]
+    },
+    "impact": {
+      "signing": "none",
+      "public_services": "none"
+    }
+  },
+  {
+    "id": "cosmos-mainnet-gaia-v29.0.1-upgrade-2026-10-28",
+    "date": "2026-10-28T14:16:00Z",
+    "date_precision": "minute",
+    "recorded_at": "2026-10-28T14:27:50Z",
+    "incident_type": "upgrade",
+    "status": "completed",
+    "chain": "Cosmos Hub",
+    "network": "mainnet",
+    "node_type": [
+      "validator",
+      "rpc"
+    ],
+    "client": "gaia v29.0.1",
+    "chain_id": "cosmoshub-4",
+    "note": "Cumulo upgraded its Cosmos Hub mainnet nodes to Gaia v29.0.1 following the passage of governance Proposal #1059 (on-chain upgrade name v29.0.0). The chain halted as scheduled at block 33,618,500, the binary was replaced and the node restarted, completing the one-time cleanup of the deprecated ICS provider kv-store during the upgrade migration. The node reported 'Upgrade complete' and resumed block production and signing normally post-upgrade.",
+    "url": "https://github.com/cosmos/gaia/releases/tag/v29.0.1",
+    "upgrade": {
+      "to": "v29.0.1",
+      "urgency": "coordinated",
+      "mandatory": true,
+      "scheduled_height": 33618500,
+      "applied_at": "2026-10-28T14:16:00Z",
+      "on_schedule": true,
+      "proposal_number": 1059
+    },
+    "related": [
+      "cosmos-mainnet-governance-proposal-1059-2026-10-20"
+    ]
+  },
+  {
+    "id": "cosmos-mainnet-governance-proposal-1059-2026-10-20",
+    "date": "2026-10-20T00:00:00Z",
+    "date_precision": "day",
+    "recorded_at": "2026-10-20T12:38:25Z",
+    "incident_type": "governance_proposal",
+    "status": "completed",
+    "chain": "Cosmos Hub",
+    "network": "mainnet",
+    "node_type": [
+      "validator"
+    ],
+    "chain_id": "cosmoshub-4",
+    "note": "Governance Proposal #1059 on Cosmos Hub mainnet: state-breaking software upgrade to Gaia v29.0.0, scheduled at block height 33,618,500. Cumulo voted YES.",
+    "url": "https://cumulo.pro/services/cosmos/governance#proposal-1059",
+    "proposal_number": 1059,
+    "vote": "https://cumulo.pro/services/cosmos/search?q=32E0928FB62B0FE18B75846AF4FD954476C8C65233DA2C84991958AFCEF2BE33",
+    "governance": {
+      "channel": "onchain",
+      "vote_option": "YES",
+      "proposal_type": "software_upgrade",
+      "outcome": "passed"
+    },
+    "related": [
+      "cosmos-mainnet-gaia-v29.0.1-upgrade-2026-10-28"
+    ]
+  },
+  {
+    "id": "warden-mainnet-jailing-incident-2026-07-06",
+    "date": "2026-07-06T14:37:00Z",
+    "date_precision": "minute",
+    "recorded_at": "2026-07-06T12:48:21Z",
+    "incident_type": "slashing_event",
+    "status": "completed",
+    "chain": "Warden Protocol",
+    "network": "mainnet",
+    "node_type": [
+      "validator"
+    ],
+    "chain_id": "warden_8765-1",
+    "note": "Cumulo's validator on Warden mainnet was briefly jailed after missing several blocks, coinciding with an unbonding operation that had reduced its self-delegated stake close to the minimum. Cumulo submitted an unjail transaction and the validator returned to the bonded set within minutes. No double-signing or slashing of delegated funds occurred.",
+    "window": {
+      "start": "2026-07-06T14:37:00Z"
+    },
+    "impact": {
+      "signing": "outage",
+      "public_services": "none"
+    },
+    "slashing": {
+      "kind": "jailed",
+      "funds_slashed": false,
+      "jailed_at": "2026-07-06T14:37:00Z"
+    },
+    "incident": {
+      "origin": "cumulo",
+      "severity": "minor",
+      "root_cause": "Node inactivity while self-stake was close to the minimum"
+    },
+    "evidence": [
+      {
+        "type": "tx",
+        "hash": "FE5DA8440DE3EC2AB637E6611A52927B7D7247EDAF2362E0F6F292B53C6BB338"
+      }
+    ]
+  },
+  {
+    "id": "avail-mainnet-validator-commission-change-2026-01-13",
+    "date": "2026-01-13T00:00:00Z",
+    "date_precision": "day",
+    "recorded_at": "2026-01-13T09:54:18Z",
+    "incident_type": "validator_change",
+    "status": "completed",
+    "chain": "Avail",
+    "network": "mainnet",
+    "node_type": [
+      "validator"
+    ],
+    "note": "Cumulo updated its validator commission on Avail mainnet from 15% to 20% to sustainably cover long-term infrastructure and operational costs. This adjustment aligns with ongoing discussions among validators and the Avail community regarding staking economics and delegation policies, as outlined in AIP-8 and related forum discussions.",
+    "url": "https://forum.availproject.org/t/aip-8-change-ideal-staking-ratio-to-50-and-update-to-foundation-delegation-commission-policy/1742",
+    "change": {
+      "field": "commission",
+      "from": "15%",
+      "to": "20%"
+    }
+  }
+]

@@ -1,0 +1,993 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cumulo Activity Tracker, format 2",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Unique slug: {chain}-{network}-{type}-{keyword}-{YYYY-MM-DD}",
+        "pattern": "^[a-z0-9][a-z0-9._-]*-\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "date": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+        "description": "When the event happened, in UTC. Not the date it was recorded"
+      },
+      "date_precision": {
+        "enum": [
+          "minute",
+          "day"
+        ],
+        "description": "day when the time is unknown, so 00:00:00Z is not ambiguous"
+      },
+      "recorded_at": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+        "description": "When the entry was published"
+      },
+      "updated_at": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+        "description": "Last change to a published entry, for example when a vote closes"
+      },
+      "incident_type": {
+        "enum": [
+          "upgrade",
+          "governance_proposal",
+          "deployment",
+          "infrastructure_migration",
+          "configuration",
+          "maintenance",
+          "decommission",
+          "incident",
+          "slashing_event",
+          "security_mitigation",
+          "validator_change",
+          "audit",
+          "correction"
+        ]
+      },
+      "status": {
+        "enum": [
+          "scheduled",
+          "in_progress",
+          "completed",
+          "cancelled"
+        ],
+        "description": "State of Cumulo's own action, never the state of the proposal"
+      },
+      "chain": {
+        "enum": [
+          "Arcium",
+          "Avail",
+          "Axone",
+          "Celestia",
+          "Concordium",
+          "Cosmos Hub",
+          "Dymension",
+          "Empower",
+          "Espresso",
+          "FLOP",
+          "Fuel",
+          "GenLayer",
+          "Gnoland",
+          "IBC Relayer",
+          "Imua",
+          "Infrastructure",
+          "Limonata",
+          "Massa",
+          "Monad",
+          "Quicksilver",
+          "SEDA",
+          "Starknet",
+          "Story",
+          "Warden Protocol",
+          "XRPL EVM"
+        ],
+        "description": "Canonical name"
+      },
+      "network": {
+        "enum": [
+          "mainnet",
+          "testnet",
+          "devnet",
+          "mainnet/testnet"
+        ],
+        "description": "mainnet/testnet: same change, same version and same day on both networks"
+      },
+      "network_name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Testnet name: mocha-5, provider, decaf, bradbury"
+      },
+      "chain_id": {
+        "description": "On-chain chain ID. A list when the entry covers two networks",
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "description": "Chain ID"
+          },
+          {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "affected": {
+        "type": "array",
+        "minItems": 1,
+        "description": "Chains affected by a change that covers several of them. Required when chain is Infrastructure",
+        "items": {
+          "type": "object",
+          "description": "",
+          "properties": {
+            "chain": {
+              "enum": [
+                "Arcium",
+                "Avail",
+                "Axone",
+                "Celestia",
+                "Concordium",
+                "Cosmos Hub",
+                "Dymension",
+                "Empower",
+                "Espresso",
+                "FLOP",
+                "Fuel",
+                "GenLayer",
+                "Gnoland",
+                "IBC Relayer",
+                "Imua",
+                "Infrastructure",
+                "Limonata",
+                "Massa",
+                "Monad",
+                "Quicksilver",
+                "SEDA",
+                "Starknet",
+                "Story",
+                "Warden Protocol",
+                "XRPL EVM"
+              ]
+            },
+            "network": {
+              "enum": [
+                "mainnet",
+                "testnet",
+                "devnet"
+              ]
+            }
+          },
+          "required": [
+            "chain",
+            "network"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "node_type": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "validator",
+            "sentry",
+            "signer",
+            "rpc",
+            "full_node",
+            "archive",
+            "backup",
+            "snapshot",
+            "bridge",
+            "consensus",
+            "fibre",
+            "relayer",
+            "indexer",
+            "sidecar",
+            "sequencer",
+            "attestation",
+            "da",
+            "websocket"
+          ]
+        }
+      },
+      "client": {
+        "description": "Client and version running after the event",
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "description": "name version"
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "note": {
+        "type": "string",
+        "minLength": 40,
+        "description": "Summary in English, 2 to 5 sentences. No IPs, host names, providers or locations"
+      },
+      "url": {
+        "type": "string",
+        "pattern": "^https?://",
+        "description": "Main source"
+      },
+      "window": {
+        "type": "object",
+        "description": "Actual window of the operation or of the impact",
+        "properties": {
+          "start": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "description": "Start"
+          },
+          "end": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "description": "End. Left out while still open"
+          }
+        },
+        "required": [
+          "start"
+        ],
+        "additionalProperties": false
+      },
+      "impact": {
+        "type": "object",
+        "description": "What the network or users noticed",
+        "properties": {
+          "signing": {
+            "enum": [
+              "none",
+              "degraded",
+              "outage"
+            ],
+            "description": "Signing, attesting or proposing blocks"
+          },
+          "public_services": {
+            "enum": [
+              "none",
+              "degraded",
+              "outage"
+            ],
+            "description": "RPC, API, snapshots"
+          },
+          "measurement_only": {
+            "type": "boolean",
+            "description": "true when only monitoring was affected, not the service"
+          },
+          "missed": {
+            "type": "object",
+            "description": "",
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Count"
+              },
+              "unit": {
+                "enum": [
+                  "blocks",
+                  "attestations",
+                  "proposals",
+                  "slots",
+                  "epochs"
+                ]
+              }
+            },
+            "required": [
+              "count",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "signing",
+          "public_services"
+        ],
+        "additionalProperties": false
+      },
+      "upgrade": {
+        "type": "object",
+        "description": "",
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Previous version"
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "description": "New version"
+          },
+          "urgency": {
+            "enum": [
+              "routine",
+              "coordinated",
+              "security",
+              "emergency"
+            ]
+          },
+          "mandatory": {
+            "type": "boolean",
+            "description": "The network required this upgrade"
+          },
+          "scheduled_height": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Announced height"
+          },
+          "scheduled_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "description": "Announced deadline or time"
+          },
+          "applied_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "description": "Actual time of application"
+          },
+          "on_schedule": {
+            "type": "boolean",
+            "description": "Applied within the announced window"
+          },
+          "proposal_number": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Proposal that approved it"
+          }
+        },
+        "required": [
+          "to",
+          "urgency",
+          "mandatory"
+        ],
+        "additionalProperties": false
+      },
+      "proposal_number": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "On-chain proposal number. Not used for off-chain polls"
+      },
+      "vote": {
+        "type": "string",
+        "pattern": "^https?://",
+        "description": "URL of the vote transaction"
+      },
+      "governance": {
+        "type": "object",
+        "description": "",
+        "properties": {
+          "channel": {
+            "enum": [
+              "onchain",
+              "offchain"
+            ],
+            "description": "offchain for polls without a proposal number or a vote transaction"
+          },
+          "vote_option": {
+            "enum": [
+              "YES",
+              "NO",
+              "NO_WITH_VETO",
+              "ABSTAIN",
+              "DID_NOT_VOTE"
+            ]
+          },
+          "proposal_type": {
+            "enum": [
+              "software_upgrade",
+              "parameter_change",
+              "community_spend",
+              "validator_set",
+              "ibc_client",
+              "text",
+              "other"
+            ]
+          },
+          "voting_end": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "description": "End of voting"
+          },
+          "outcome": {
+            "enum": [
+              "open",
+              "passed",
+              "rejected",
+              "failed",
+              "withdrawn"
+            ],
+            "description": "Result of the proposal"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Reason for the vote. Required unless the vote was YES"
+          }
+        },
+        "required": [
+          "channel",
+          "vote_option",
+          "outcome"
+        ],
+        "additionalProperties": false
+      },
+      "incident": {
+        "type": "object",
+        "description": "",
+        "properties": {
+          "origin": {
+            "enum": [
+              "cumulo",
+              "provider",
+              "upstream_software",
+              "network",
+              "third_party"
+            ],
+            "description": "Where the problem came from, so Cumulo's own failures are separate from those of the network"
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "major",
+              "minor"
+            ]
+          },
+          "detected_by": {
+            "enum": [
+              "monitoring",
+              "manual",
+              "community",
+              "provider",
+              "team"
+            ]
+          },
+          "detected_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "description": "Detection time"
+          },
+          "root_cause": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Root cause in one sentence"
+          },
+          "corrective_actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "postmortem": {
+            "type": "string",
+            "pattern": "^https?://",
+            "description": "Required for critical and major incidents of origin cumulo"
+          }
+        },
+        "required": [
+          "origin",
+          "severity"
+        ],
+        "additionalProperties": false
+      },
+      "slashing": {
+        "type": "object",
+        "description": "",
+        "properties": {
+          "kind": {
+            "enum": [
+              "jailed",
+              "downtime_slash",
+              "double_sign",
+              "tombstoned"
+            ]
+          },
+          "funds_slashed": {
+            "type": "boolean",
+            "description": "Delegated funds were lost"
+          },
+          "jailed_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "description": "Jailed at"
+          },
+          "unjailed_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "description": "Unjailed at"
+          }
+        },
+        "required": [
+          "kind",
+          "funds_slashed"
+        ],
+        "additionalProperties": false
+      },
+      "security": {
+        "type": "object",
+        "description": "",
+        "properties": {
+          "advisories": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "advisories"
+        ],
+        "additionalProperties": false
+      },
+      "change": {
+        "type": "object",
+        "description": "",
+        "properties": {
+          "field": {
+            "enum": [
+              "commission",
+              "consensus_key",
+              "operator_key",
+              "signing_setup",
+              "moniker",
+              "self_stake",
+              "active_set",
+              "payout_address"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Previous value"
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "description": "New value"
+          }
+        },
+        "required": [
+          "field",
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "evidence": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "description": "",
+          "properties": {
+            "type": {
+              "enum": [
+                "tx",
+                "block",
+                "release",
+                "proposal",
+                "announcement",
+                "commit",
+                "postmortem",
+                "dashboard"
+              ]
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https?://"
+            },
+            "hash": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Transaction hash"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "required": [
+                "url"
+              ]
+            },
+            {
+              "required": [
+                "hash"
+              ]
+            }
+          ]
+        }
+      },
+      "related": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string"
+        },
+        "description": "Related ids"
+      },
+      "amends": {
+        "type": "string",
+        "minLength": 1,
+        "description": "id of the entry it corrects, which may be in the file of another year"
+      }
+    },
+    "required": [
+      "id",
+      "date",
+      "date_precision",
+      "recorded_at",
+      "incident_type",
+      "status",
+      "chain",
+      "network",
+      "node_type",
+      "note"
+    ],
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "incident_type": {
+              "const": "upgrade"
+            }
+          },
+          "required": [
+            "incident_type"
+          ]
+        },
+        "then": {
+          "required": [
+            "client",
+            "upgrade",
+            "url"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "incident_type": {
+              "const": "governance_proposal"
+            }
+          },
+          "required": [
+            "incident_type"
+          ]
+        },
+        "then": {
+          "required": [
+            "governance",
+            "url"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "governance": {
+              "properties": {
+                "channel": {
+                  "const": "onchain"
+                }
+              },
+              "required": [
+                "channel"
+              ]
+            }
+          },
+          "required": [
+            "governance"
+          ]
+        },
+        "then": {
+          "required": [
+            "proposal_number"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "incident_type": {
+              "const": "incident"
+            }
+          },
+          "required": [
+            "incident_type"
+          ]
+        },
+        "then": {
+          "required": [
+            "incident",
+            "impact",
+            "window"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "incident_type": {
+              "const": "maintenance"
+            }
+          },
+          "required": [
+            "incident_type"
+          ]
+        },
+        "then": {
+          "required": [
+            "impact",
+            "window"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "incident_type": {
+              "const": "slashing_event"
+            }
+          },
+          "required": [
+            "incident_type"
+          ]
+        },
+        "then": {
+          "required": [
+            "slashing",
+            "incident",
+            "impact",
+            "window",
+            "evidence"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "incident_type": {
+              "const": "security_mitigation"
+            }
+          },
+          "required": [
+            "incident_type"
+          ]
+        },
+        "then": {
+          "required": [
+            "security"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "incident_type": {
+              "const": "validator_change"
+            }
+          },
+          "required": [
+            "incident_type"
+          ]
+        },
+        "then": {
+          "required": [
+            "change"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "incident_type": {
+              "const": "correction"
+            }
+          },
+          "required": [
+            "incident_type"
+          ]
+        },
+        "then": {
+          "required": [
+            "amends"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "incident_type": {
+              "const": "upgrade"
+            },
+            "status": {
+              "const": "completed"
+            },
+            "upgrade": {
+              "properties": {
+                "mandatory": {
+                  "const": true
+                }
+              },
+              "required": [
+                "mandatory"
+              ]
+            }
+          },
+          "required": [
+            "incident_type",
+            "status",
+            "upgrade"
+          ]
+        },
+        "then": {
+          "properties": {
+            "upgrade": {
+              "required": [
+                "applied_at",
+                "on_schedule"
+              ],
+              "anyOf": [
+                {
+                  "required": [
+                    "scheduled_height"
+                  ]
+                },
+                {
+                  "required": [
+                    "scheduled_at"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "governance": {
+              "properties": {
+                "channel": {
+                  "const": "onchain"
+                },
+                "vote_option": {
+                  "enum": [
+                    "YES",
+                    "NO",
+                    "NO_WITH_VETO",
+                    "ABSTAIN"
+                  ]
+                }
+              },
+              "required": [
+                "channel",
+                "vote_option"
+              ]
+            }
+          },
+          "required": [
+            "governance"
+          ]
+        },
+        "then": {
+          "required": [
+            "vote"
+          ]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "governance": {
+              "properties": {
+                "vote_option": {
+                  "enum": [
+                    "NO",
+                    "NO_WITH_VETO",
+                    "ABSTAIN",
+                    "DID_NOT_VOTE"
+                  ]
+                }
+              },
+              "required": [
+                "vote_option"
+              ]
+            }
+          },
+          "required": [
+            "governance"
+          ]
+        },
+        "then": {
+          "properties": {
+            "governance": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "completed"
+            },
+            "incident": {
+              "properties": {
+                "origin": {
+                  "const": "cumulo"
+                },
+                "severity": {
+                  "enum": [
+                    "critical",
+                    "major"
+                  ]
+                }
+              },
+              "required": [
+                "origin",
+                "severity"
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "incident"
+          ]
+        },
+        "then": {
+          "properties": {
+            "incident": {
+              "required": [
+                "root_cause",
+                "corrective_actions",
+                "postmortem"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "chain": {
+              "const": "Infrastructure"
+            }
+          },
+          "required": [
+            "chain"
+          ]
+        },
+        "then": {
+          "required": [
+            "affected"
+          ]
+        }
+      }
+    ]
+  }
+}

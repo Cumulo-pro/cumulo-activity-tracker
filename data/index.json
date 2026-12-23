@@ -1,0 +1,7 @@
+{
+  "current": "2027.json",
+  "files": [
+    { "file": "2027.json", "format": 2, "from": "2027-01", "to": "2027-12" },
+    { "file": "2026.json", "format": 1, "from": "2025-11", "to": "2026-12" }
+  ]
+}
