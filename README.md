@@ -49,7 +49,7 @@ The data is plain JSON. Anyone can read it, check it against the chain or the of
 <details>
 <summary><b>Format 1 (November 2025 to December 2026)</b></summary>
 
-First version, published as `incidents.json` in [Cumulo-Front-Chain](https://github.com/Cumulo-pro/Cumulo-Front-Chain). Its entries are kept in [`data/2026.json`](data/2026.json) in their original format.
+First version, published as `incidents.json` in [Cumulo-Front-Chain](https://github.com/Cumulo-pro/Cumulo-Front-Chain). Its entries are kept in [`data/2025.json`](data/2025.json) and [`data/2026.json`](data/2026.json) in their original format.
 
 </details>
 
@@ -86,7 +86,8 @@ This record answers simple questions with data:
 |---|---|
 | [`data/index.json`](data/index.json) | List of data files, with their period and format |
 | [`data/2027.json`](data/2027.json) | 2027, format 2 |
-| [`data/2026.json`](data/2026.json) | November 2025 to December 2026, format 1 |
+| [`data/2026.json`](data/2026.json) | 2026, format 1 |
+| [`data/2025.json`](data/2025.json) | November and December 2025, format 1. Closed and [published on Celestia](#-on-chain-record) |
 
 Upgrades of one chain in 2027:
 
@@ -129,6 +130,26 @@ Every field is described in the [format reference](docs/format.md), and there ar
 - **Bad news is recorded too**: missed votes, own failures and jailing have their own fields.
 
 To protect the infrastructure, entries never include IP addresses, host names, providers or locations.
+
+---
+
+## 🔗 On-chain record
+
+When a year is closed, its file is published as a blob on Celestia, signed by the account of Cumulo's validator. This fixes its content and its date: a later change in this repository would no longer match the blob.
+
+| Year | Block | Transaction | SHA-256 of the file |
+|---|---|---|---|
+| 2025 | 17106102 | [`78182F6B…B65A9976`](https://celenium.io/tx/78182f6bf6cc1fe2857a626da955be2be3cb3f6953f35e4ab6cc5aa7b65a9976) | `1b72bc7b5fc343c74a07318d3adba8dff0f9a658b7661884012e6dfe9f5c73c4` |
+
+The namespace is `cumulo.pro` and the signer is `celestia1cs37tvmahavw8xcnzcgyz342sh0al37mc2qetd`. The commitment of each blob is in [`data/index.json`](data/index.json).
+
+To check it, open the transaction, download the blob and compare its hash with the file in this repository:
+
+```bash
+curl -s https://raw.githubusercontent.com/Cumulo-pro/cumulo-activity-tracker/main/data/2025.json | sha256sum
+```
+
+Anyone can publish in a namespace, so check the signer too. The blob proves what Cumulo published and when, not that each entry is true.
 
 ---
 
