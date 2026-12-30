@@ -19,6 +19,18 @@ const years = await Promise.all(index.files.map((f) => get(f.file)));
 const events = years.flat();
 ```
 
+Fields of each file in the index:
+
+| Field | Description |
+|---|---|
+| `file` | Name of the file in `data/` |
+| `format` | Format of its entries, 1 or 2 |
+| `from`, `to` | First and last month it covers |
+| `sha256` | Only in closed years. SHA-256 of the file |
+| `celestia` | Only in closed years. Where the file was published: `chain_id`, `height`, `time`, `tx`, `namespace`, `commitment` and `signer` |
+
+A closed year does not change. You can check it on the [Verify page](https://cumulo.pro/services/activity/verify) or with its `sha256`.
+
 Each file is a list of entries, newest first. GitHub can take a few minutes to serve a new version.
 
 ## Combine both formats

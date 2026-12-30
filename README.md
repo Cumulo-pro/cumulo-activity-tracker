@@ -6,8 +6,9 @@
 ![Records](https://img.shields.io/badge/records%20since-November%202025-606C37?labelColor=321A0C)
 ![Files](https://img.shields.io/badge/data-one%20file%20per%20year-606C37?labelColor=321A0C)
 ![Access](https://img.shields.io/badge/access-plain%20JSON%2C%20no%20key-A86A24?labelColor=321A0C)
+[![Closed years](https://img.shields.io/badge/closed%20years-signed%20on%20Celestia-FFA500?labelColor=321A0C)](https://cumulo.pro/services/activity/verify)
 
-**[Dashboard](https://cumulo.pro/services/activity/)** &nbsp;·&nbsp; **[Report](https://cumulo.pro/services/activity/report)** &nbsp;·&nbsp; **[Telegram](https://t.me/redesCumulo)** &nbsp;·&nbsp; **[Format reference](docs/format.md)** &nbsp;·&nbsp; **[Revision history](#-revision-history)**
+**[Dashboard](https://cumulo.pro/services/activity/)** &nbsp;·&nbsp; **[Report](https://cumulo.pro/services/activity/report)** &nbsp;·&nbsp; **[Statistics](https://cumulo.pro/services/activity/stats)** &nbsp;·&nbsp; **[Verify](https://cumulo.pro/services/activity/verify)** &nbsp;·&nbsp; **[Telegram](https://t.me/redesCumulo)** &nbsp;·&nbsp; **[Format reference](docs/format.md)** &nbsp;·&nbsp; **[Revision history](#-revision-history)**
 
 </div>
 
@@ -64,7 +65,14 @@ First version, published as `incidents.json` in [Cumulo-Front-Chain](https://git
 </picture>
 </a>
 
-<sub>Dashboard on 23 December 2026. It can be filtered by type, chain, status and network, and exported to CSV.</sub>
+<sub>Dashboard on 30 December 2026. It can be filtered by type, chain, status and network, and exported to CSV.</sub>
+
+| View | What it shows |
+|---|---|
+| [Index](https://cumulo.pro/services/activity/) | Every event, with filters and CSV export |
+| [Report](https://cumulo.pro/services/activity/report) | Monthly and yearly summary |
+| [Statistics](https://cumulo.pro/services/activity/stats) | Charts, weekly report and the whole log |
+| [Verify](https://cumulo.pro/services/activity/verify) | Checks the closed years against Celestia, in your browser |
 
 ---
 
@@ -84,9 +92,9 @@ This record answers simple questions with data:
 
 | File | Content |
 |---|---|
-| [`data/index.json`](data/index.json) | List of data files, with their period and format |
+| [`data/index.json`](data/index.json) | List of data files, with their period, their format and, for closed years, their hash and their record on Celestia |
 | [`data/2027.json`](data/2027.json) | 2027, format 2 |
-| [`data/2026.json`](data/2026.json) | 2026, format 1 |
+| [`data/2026.json`](data/2026.json) | 2026, format 1. Still open: it is replaced by the final version when the year is closed |
 | [`data/2025.json`](data/2025.json) | November and December 2025, format 1. Closed and [published on Celestia](#-on-chain-record) |
 
 Upgrades of one chain in 2027:
@@ -126,7 +134,7 @@ Every field is described in the [format reference](docs/format.md), and there ar
 
 - **While the year is open**, an entry can be updated to close a status, a time window or a vote. It then carries `updated_at`.
 - **Once the year is closed**, its file does not change. Errors are fixed with a `correction` entry that points to the original.
-- **Every commit is checked**: valid JSON, known values, unique ids, required evidence and no sensitive data.
+- **Every commit is checked**: valid JSON, known values, unique ids, required evidence, no sensitive data, and closed years identical to the ones published on Celestia.
 - **Bad news is recorded too**: missed votes, own failures and jailing have their own fields.
 
 To protect the infrastructure, entries never include IP addresses, host names, providers or locations.
@@ -143,7 +151,20 @@ When a year is closed, its file is published as a blob on Celestia, signed by th
 
 The namespace is `cumulo.pro` and the signer is `celestia1cs37tvmahavw8xcnzcgyz342sh0al37mc2qetd`. The commitment of each blob is in [`data/index.json`](data/index.json).
 
-To check it, open the transaction, download the blob and compare its hash with the file in this repository:
+### Check it in your browser
+
+The **[Verify page](https://cumulo.pro/services/activity/verify)** downloads the file from GitHub and the blob from three archive nodes run by other operators, and checks the hash, the commitment, the signer and that both files are identical. The checks run in your browser, not on a Cumulo server.
+
+<a href="https://cumulo.pro/services/activity/verify">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/verify-dark.png">
+<img src="assets/verify-light.png" alt="Verify page: the 2025 record is authentic, with the same fingerprint for the file on GitHub and the blob on Celestia" width="100%">
+</picture>
+</a>
+
+### Check it on your own
+
+Open the transaction, download the blob and compare its hash with the file in this repository:
 
 ```bash
 curl -s https://raw.githubusercontent.com/Cumulo-pro/cumulo-activity-tracker/main/data/2025.json | sha256sum

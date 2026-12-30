@@ -7,10 +7,13 @@
 Format 2 files are checked against schema/activity.schema.json. Format 1 files
 only get the basic checks: valid JSON, unique ids and no sensitive data.
 
+Closed years have a sha256 in the index. The file must match it byte for byte,
+because it is already published on Celestia and cannot change.
+
 PRIVATE_NAMES (environment variable) can hold a regular expression with internal
 names that must never be published. It is kept out of this repository.
 """
-import argparse, json, os, pathlib, re, sys
+import argparse, hashlib, json, os, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IPV4 = re.compile(r"(?<![\w.])(\d{1,3}(?:\.\d{1,3}){3})(?![\w-]|\.\d)")
@@ -89,6 +92,20 @@ def run(path, fmt, year=None):
     return not errors
 
 
+def closed(path, item):
+    """A closed year must be identical to the file published on Celestia."""
+    if "celestia" in item and not item.get("sha256"):
+        print(f"{path.name}: published on Celestia, but sha256 is missing in index.json")
+        return False
+    if not item.get("sha256") or not path.exists():
+        return True
+    if hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]:
+        print(f"{path.name}: OK, identical to the published record")
+        return True
+    print(f"{path.name}: CHANGED. This year is closed: restore the file and use a correction entry instead")
+    return False
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("file", nargs="?")
@@ -104,5 +121,6 @@ if __name__ == "__main__":
         for f in index["files"]:
             year = f["file"][:4] if f["format"] == 2 else None
             ok = run(ROOT / "data" / f["file"], f["format"], year) and ok
+            ok = closed(ROOT / "data" / f["file"], f) and ok
         ok = run(ROOT / "examples/examples.json", 2) and ok
     sys.exit(0 if ok else 1)
