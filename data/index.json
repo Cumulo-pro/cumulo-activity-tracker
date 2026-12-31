@@ -2,7 +2,19 @@
   "current": "2027.json",
   "files": [
     { "file": "2027.json", "format": 2, "from": "2027-01", "to": "2027-12" },
-    { "file": "2026.json", "format": 1, "from": "2026-01", "to": "2026-12" },
+    {
+      "file": "2026.json", "format": 1, "from": "2026-01", "to": "2026-12",
+      "sha256": "f4364a6cdc024a3df28ba1361f636e1eec1aa80054033c62b91acc55ab37fb6f",
+      "celestia": {
+        "chain_id": "celestia",
+        "height": 17310493,
+        "time": "2026-12-31T07:24:38Z",
+        "tx": "3AE000904E6D884EAB5B468EBE6F0A300685297434665C5CA86658FD9594C53F",
+        "namespace": "cumulo.pro",
+        "commitment": "/gDQJZ6IX+bXAcukuLwOdn1khWNubS0pmuvaCKKLDBQ=",
+        "signer": "celestia1cs37tvmahavw8xcnzcgyz342sh0al37mc2qetd"
+      }
+    },
     {
       "file": "2025.json", "format": 1, "from": "2025-11", "to": "2025-12",
       "sha256": "1b72bc7b5fc343c74a07318d3adba8dff0f9a658b7661884012e6dfe9f5c73c4",
