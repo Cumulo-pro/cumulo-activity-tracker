@@ -94,7 +94,7 @@ This record answers simple questions with data:
 |---|---|
 | [`data/index.json`](data/index.json) | List of data files, with their period, their format and, for closed years, their hash and their record on Celestia |
 | [`data/2027.json`](data/2027.json) | 2027, format 2 |
-| [`data/2026.json`](data/2026.json) | 2026, format 1. Still open: it is replaced by the final version when the year is closed |
+| [`data/2026.json`](data/2026.json) | 2026, format 1. Closed and [published on Celestia](#-on-chain-record) |
 | [`data/2025.json`](data/2025.json) | November and December 2025, format 1. Closed and [published on Celestia](#-on-chain-record) |
 
 Upgrades of one chain in 2027:
@@ -147,6 +147,7 @@ When a year is closed, its file is published as a blob on Celestia, signed by th
 
 | Year | Block | Transaction | SHA-256 of the file |
 |---|---|---|---|
+| 2026 | 17310493 | [`3AE00090…9594C53F`](https://celenium.io/tx/3ae000904e6d884eab5b468ebe6f0a300685297434665c5ca86658fd9594c53f) | `f4364a6cdc024a3df28ba1361f636e1eec1aa80054033c62b91acc55ab37fb6f` |
 | 2025 | 17106102 | [`78182F6B…B65A9976`](https://celenium.io/tx/78182f6bf6cc1fe2857a626da955be2be3cb3f6953f35e4ab6cc5aa7b65a9976) | `1b72bc7b5fc343c74a07318d3adba8dff0f9a658b7661884012e6dfe9f5c73c4` |
 
 The namespace is `cumulo.pro` and the signer is `celestia1cs37tvmahavw8xcnzcgyz342sh0al37mc2qetd`. The commitment of each blob is in [`data/index.json`](data/index.json).
@@ -167,7 +168,7 @@ The **[Verify page](https://cumulo.pro/services/activity/verify)** downloads the
 Open the transaction, download the blob and compare its hash with the file in this repository:
 
 ```bash
-curl -s https://raw.githubusercontent.com/Cumulo-pro/cumulo-activity-tracker/main/data/2025.json | sha256sum
+curl -s https://raw.githubusercontent.com/Cumulo-pro/cumulo-activity-tracker/main/data/2026.json | sha256sum
 ```
 
 Anyone can publish in a namespace, so check the signer too. The blob proves what Cumulo published and when, not that each entry is true.
