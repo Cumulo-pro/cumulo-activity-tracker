@@ -1,1 +1,25 @@
-[]
+[
+{
+  "id": "flop-testnet-upgrade-node-testnet-v0.1.925-2027-01-01",
+  "date": "2027-01-01T00:00:00Z",
+  "date_precision": "day",
+  "recorded_at": "2027-01-01T06:49:27Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "FLOP",
+  "network": "testnet",
+  "node_type": ["validator"],
+  "client": "node-testnet v0.1.925",
+  "note": "Cumulo upgraded its FLOP testnet validator to node-testnet v0.1.925 (revision 764238faf3f) on 2026-12-31, following the FLOP Labs notice that makes this version required for every active testnet validator. The upgrade adds faster block proposal and finality catch-up checkpoints. Only the validator container image was replaced, keeping the existing keys, data volumes, pruning settings and data availability service unchanged. Post-upgrade checks confirmed system_version 1.1.0-764238faf3f, connected peers, the node synced to the chain tip and advancing finality.",
+  "url": "https://x.com/flop_labs/status/2138511537073754299",
+  "upgrade": {
+    "from": "v0.1.790",
+    "to": "v0.1.925",
+    "urgency": "routine",
+    "mandatory": true,
+    "scheduled_at": "2026-12-31T00:00:00Z",
+    "applied_at": "2026-12-31T14:37:20Z",
+    "on_schedule": true
+  }
+} 
+]
